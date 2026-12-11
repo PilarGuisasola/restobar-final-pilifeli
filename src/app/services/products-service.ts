@@ -4,12 +4,12 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class Products {
-
   private _apiUrl = 'https://w370351.ferozo.com/api';
 
   private getHeaders(): HeadersInit {
     const rawToken = localStorage.getItem('token');
     const token = rawToken ? rawToken.replace(/"/g, '') : '';
+
     return {
       'Authorization': `Bearer ${token}`,
       'Content-Type': 'application/json'
@@ -19,6 +19,7 @@ export class Products {
   private getUserIdFromToken(): string | null {
     const token = localStorage.getItem('token');
     if (!token) return null;
+
     try {
       const payloadPart = token.split('.')[1];
       const payload = JSON.parse(atob(payloadPart));
@@ -40,7 +41,6 @@ export class Products {
 
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
-
     } catch (error) {
       console.error(error);
       throw error;
@@ -56,7 +56,6 @@ export class Products {
 
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
-
     } catch (error) {
       console.error(error);
       throw error;
@@ -72,7 +71,6 @@ export class Products {
 
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
-
     } catch (error) {
       console.error(error);
       throw error;
@@ -88,7 +86,6 @@ export class Products {
 
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
-
     } catch (error) {
       console.error(error);
       throw error;
@@ -105,7 +102,6 @@ export class Products {
 
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
-
     } catch (error) {
       console.error(error);
       throw error;
@@ -122,28 +118,43 @@ export class Products {
 
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
-
     } catch (error) {
       console.error(error);
       throw error;
     }
   }
 
-  async deleteProduct(id: string) {
-    try {
-      const res = await fetch(`${this._apiUrl}/products/${id}`, {
-        method: 'DELETE',
-        headers: this.getHeaders()
-      });
+  async updateDiscount(id: string, discount: number): Promise<void> {
+    const res = await fetch(`${this._apiUrl}/products/${id}/discount`, {
+      method: 'PUT',
+      headers: this.getHeaders(),
+      body: JSON.stringify({ discount })
+    });
 
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) {
+      throw new Error(`No se pudo guardar el descuento (HTTP ${res.status}).`);
+    }
+  }
 
-      // si el backend no devuelve body, cambiar esto x return res.ok;
-      return await res.json();
+  async toggleHappyHour(id: string): Promise<void> {
+    const res = await fetch(`${this._apiUrl}/products/${id}/happyHour`, {
+      method: 'PUT',
+      headers: this.getHeaders()
+    });
 
-    } catch (error) {
-      console.error(error);
-      throw error;
+    if (!res.ok) {
+      throw new Error(`No se pudo cambiar Happy Hour (HTTP ${res.status}).`);
+    }
+  }
+
+  async deleteProduct(id: string): Promise<void> {
+    const res = await fetch(`${this._apiUrl}/products/${id}`, {
+      method: 'DELETE',
+      headers: this.getHeaders()
+    });
+
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
     }
   }
 }

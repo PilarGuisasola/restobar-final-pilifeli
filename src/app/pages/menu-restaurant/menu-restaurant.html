@@ -1,72 +1,74 @@
-<div class="container">
+<main class="container">
   <h2 class="page-title">Menú del restaurante</h2>
 
-
-@if(!isOwner) {
+  @if (!isOwner) {
     <div class="filter-container">
       <select class="category-select" [(ngModel)]="selectedCategory">
         <option value="">Todas las categorías</option>
-        @for(cat of categoryList; track cat.id) {
+        @for (cat of categoryList; track cat.id) {
           <option [value]="cat.id">{{ cat.name }}</option>
         }
       </select>
     </div>
   }
 
-@if(products && filteredItems.length > 0) {
+  @if (products && filteredItems.length > 0) {
     <div class="menu-grid">
-      
-      @for(item of filteredItems; track item.id){
-        
-        <div class="menu-card" [class.highlight-fav]="item.isFavorite">
+      @for (item of filteredItems; track item.id) {
+        <article class="menu-card" [class.highlight-fav]="item.isFavorite">
           <div class="card-content">
             <div class="card-header">
               <h3 class="product-name">{{ item.name }}</h3>
-              @if(!isOwner){
-            
-            <button 
-              class="btn-favorite" 
-              [class.active]="item.isFavorite"
-              (click)="toggleFavorite($event, item.id)">
-              
-              @if(item.isFavorite) {
-                <i (click)="toggleFavorite($event,item.id)" class="fa-solid fa-heart"></i>
-              } @else {
-                <i (click)="toggleFavorite($event,item.id)" class="fa-regular fa-heart"></i>
-              }
-            </button>
-              }
 
+              @if (!isOwner) {
+                <button
+                  class="btn-favorite"
+                  [class.active]="item.isFavorite"
+                  (click)="toggleFavorite($event, item.id)">
+                  @if (item.isFavorite) {
+                    <i class="fa-solid fa-heart"></i>
+                  } @else {
+                    <i class="fa-regular fa-heart"></i>
+                  }
+                </button>
+              }
             </div>
 
             <div class="badges-container">
-              @if(item.hasHappyHour){
+              @if (item.hasHappyHour) {
                 <span class="badge badge-happy">
                   <i class="fa-solid fa-clock"></i> Happy Hour
                 </span>
               }
-              @if(item.discount && item.discount > 0) {
+
+              @if (item.featured) {
+                <span class="badge">Destacado</span>
+              }
+
+              @if (item.discount && item.discount > 0) {
                 <span class="badge badge-discount">
                   <i class="fa-solid fa-tag"></i> {{ item.discount }}% OFF
                 </span>
               }
             </div>
-            
+
             <div class="price-row">
-              @if(item.discount && item.discount > 0) {
+              @if (item.discount && item.discount > 0) {
                 <span class="old-price">$ {{ item.price | number:'1.0-0' }}</span>
-                <span class="new-price">$ {{ item.price - (item.price * item.discount / 100) | number:'1.0-0' }}</span>
+                <span class="new-price">
+                  $ {{ item.price - (item.price * item.discount / 100) | number:'1.0-0' }}
+                </span>
               } @else {
                 <p class="regular-price">$ {{ item.price | number:'1.0-0' }}</p>
               }
             </div>
-          
+
             <span class="link-detail" (click)="viewDetail(item.id)">
               Ver detalle <i class="fa-solid fa-arrow-right"></i>
             </span>
           </div>
 
-          @if(isOwner){
+          @if (isOwner) {
             <div class="owner-actions">
               <button class="btn-action btn-edit" (click)="editProduct(item.id)">
                 <i class="fa-solid fa-pen-to-square"></i> Editar
@@ -76,13 +78,12 @@
               </button>
             </div>
           }
-
-        </div>
+        </article>
       }
     </div>
   } @else {
     <div class="empty-state">
-      @if(selectedCategory !== "") {
+      @if (selectedCategory !== '') {
         <p>No hay productos en esta categoría.</p>
       } @else {
         <p>No hay productos en el menú todavía.</p>
@@ -90,10 +91,10 @@
     </div>
   }
 
-  @if(isOwner){
+  @if (isOwner) {
     <div class="admin-panel">
       <h3><i class="fa-solid fa-screwdriver-wrench"></i> Panel de Administración</h3>
-      
+
       <div class="admin-grid">
         <button class="btn-admin btn-primary" (click)="goToNewProduct()">
           <i class="fa-solid fa-square-plus"></i> Nuevo Producto
@@ -108,24 +109,23 @@
         </button>
 
         <button class="btn-admin btn-danger" (click)="logout()">
-      <i class="fa-solid fa-right-from-bracket"></i> Salir
-    </button>
-        
+          <i class="fa-solid fa-right-from-bracket"></i> Salir
+        </button>
       </div>
     </div>
   } @else {
     <div class="fab-container">
-    <button class="btn-cart-fab" (click)="goToCart()">
-      <i class="fa-solid fa-cart-shopping"></i>
-    </button>
+      <button class="btn-cart-fab" (click)="goToCart()">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </button>
 
-    <button class="btn-restaurant" (click)="goToRest()">
-      <i class="fa-solid fa-arrow-left"></i>
-    </button>
-  </div>
-}
+      <button class="btn-restaurant" (click)="goToRest()">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+    </div>
+  }
 
   <ng-template #noMenu>
     <p>No hay menú disponible.</p>
   </ng-template>
-</div>
+</main>

@@ -1,5 +1,12 @@
-import { ChangeDetectorRef, Component, inject, input, OnInit, ViewChild, viewChild } from '@angular/core';
-import { FormControl, FormGroup, FormsModule, NgForm, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ChangeDetectorRef, Component, inject, OnInit, viewChild } from '@angular/core';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  NgForm,
+  ReactiveFormsModule,
+  Validators
+} from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MenuService } from '../../services/menu-service';
 import { CategoryService } from '../../services/categories-service';
@@ -12,14 +19,13 @@ import { Products } from '../../services/products-service';
   styleUrls: ['./new-product.css']
 })
 export class NewProductPage implements OnInit {
-
   menuService = inject(MenuService);
   router = inject(Router);
   route = inject(ActivatedRoute);
-  private _productService = inject(Products)
+  private _productService = inject(Products);
   private _categoryService = inject(CategoryService);
   cdr = inject(ChangeDetectorRef);
-  categories : any[] = [];
+  categories: any[] = [];
 
   errorEnBack = false;
   isLoading = false;
@@ -37,33 +43,30 @@ export class NewProductPage implements OnInit {
       nonNullable: true,
       validators: [Validators.required]
     }),
-    categoryId : new FormControl ('', {
+    categoryId: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required]
     }),
-    featured : new FormControl (true, {
+    featured: new FormControl(false, { nonNullable: true }),
+    labels: new FormControl(['None'], {
       nonNullable: true,
       validators: [Validators.required]
     }),
-    labels : new FormControl (["None"], {
+    recommendedFor: new FormControl(0, {
       nonNullable: true,
       validators: [Validators.required]
     }),
-    recommendedFor : new FormControl (0, {
+    discount: new FormControl(0, {
       nonNullable: true,
       validators: [Validators.required]
     }),
-    discount: new FormControl (0, {
-      nonNullable: true,
-      validators: [Validators.required]
-    }),
-    hasHappyHour: new FormControl (true, {
+    hasHappyHour: new FormControl(true, {
       nonNullable: true,
       validators: [Validators.required]
     })
-  })
+  });
 
-  restaurantId = "";
+  restaurantId = '';
   currentProductId: string | null = null;
   prodForm = viewChild<NgForm>('prodForm');
   isEditMode = false;
@@ -76,28 +79,27 @@ export class NewProductPage implements OnInit {
 
   async ngOnInit() {
     this.isEditMode = this.router.url.includes('edit');
-    
+
     if (this.isEditMode) {
       this.currentProductId = this.route.snapshot.paramMap.get('id');
-      this.restaurantId = this.route.snapshot.paramMap.get('id') ?? ""; 
+      this.restaurantId = this.route.snapshot.queryParamMap.get('restaurantId') ?? '';
     } else {
       this.restaurantId = this.route.snapshot.paramMap.get('restaurantId')
         || this.route.snapshot.paramMap.get('id')
-        || "";
+        || '';
     }
 
     this.categories = await this._categoryService.getCategories();
-    
+
     if (this.isEditMode && this.currentProductId) {
       try {
-        
-        const product: any = await this._productService.getProductById(Number(this.currentProductId));
-        
+        const product = await this._productService.getProductById(Number(this.currentProductId));
+
         this.productForm.patchValue({
           ...product,
-          labels: ["None"]
+          labels: ['None']
         });
-        
+
         this.cdr.detectChanges();
       } catch (error) {
         this.errorEnBack = true;
@@ -106,29 +108,54 @@ export class NewProductPage implements OnInit {
   }
 
   async saveProduct() {
-    if (this.productForm.invalid) return;
+    if (this.productForm.invalid || this.isLoading) return;
 
-    
+    const product = this.productForm.getRawValue();
+    const discount = Number(product.discount);
+
+    if (!Number.isFinite(discount) || discount < 0 || discount > 100) {
+      alert('Ingresá un descuento entre 0 y 100.');
+      return;
+    }
+
+    this.isLoading = true;
+    this.errorEnBack = false;
 
     try {
-      let response;
+      if (this.isEditMode) {
+        const id = this.currentProductId;
+        if (!id) throw new Error('Falta el ID del producto.');
 
-      if (this.isEditMode && this.currentProductId) {
-        response = await this._productService.updateProduct(this.currentProductId, this.productForm.value);
+        const current = await this._productService.getProductById(Number(id));
+
+        await this._productService.updateProduct(id, {
+          ...product,
+          discount: current.discount,
+          hasHappyHour: current.hasHappyHour
+        });
+
+        if (discount !== Number(current.discount)) {
+          await this._productService.updateDiscount(id, discount);
+        }
+
+        if (product.hasHappyHour !== current.hasHappyHour) {
+          await this._productService.toggleHappyHour(id);
+        }
       } else {
-        response = await this._productService.createProduct(this.restaurantId, this.productForm.value);
+        await this._productService.createProduct(this.restaurantId, {
+          ...product,
+          discount
+        });
       }
-
-      this.isLoading = false;
-      
-      
-      this.router.navigate(["/menu", this.restaurantId]);
-      
-      this.cdr.detectChanges();
-
-    } catch (e) {
-      this.isLoading = false;
+    } catch (error) {
       this.errorEnBack = true;
+      const message = error instanceof Error ? error.message : 'Error inesperado.';
+      alert(`No se pudo completar el guardado. ${message}`);
+      return;
+    } finally {
+      this.isLoading = false;
     }
+
+    await this.router.navigate(['/menu', this.restaurantId]);
   }
 }
