@@ -2,7 +2,7 @@
     <h1>Registrarse</h1>
     <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
       <div>
-        <label for="email">Nombre restaurante</label>
+        <label for="email">Nombre usuario</label>
         <input formControlName="restaurantName" required="true">
       </div>
       <div>
@@ -13,7 +13,7 @@
         }
       </div>
       <div>
-        <label>Apellido</label>
+        <label>Apelllido</label>
         <input formControlName="lastName" type="string" required="true">
         @if (registerForm.get('lastName')?.invalid && !registerForm.get('lastName')?.pristine) {
           <p class="error">Este campo es obligatorio.</p>
@@ -29,7 +29,7 @@
       </div>
 
       <div>
-        <label>Numero de telefono</label>
+        <label>telefono</label>
         <input formControlName="phoneNumber" type="string" required="true">
         @if (registerForm.get('phoneNumber')?.invalid && !registerForm.get('phoneNumber')?.pristine) {
           <p class="error">Este campo es obligatorio.</p>
