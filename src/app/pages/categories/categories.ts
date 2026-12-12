@@ -40,38 +40,24 @@ export class Categories implements OnInit {
     }
   }
 
-  async saveCategory(form: any) {
+    async saveCategory(form: any) {
     if (form.invalid) return;
 
-    this.isLoading = true; 
+    this.isLoading = true;
 
     try {
       if (this.isEditing) {
-        try {
-          await this._categoryService.editCategory(this.categoryData.id, this.categoryData.name);
-          
-        } catch (error) {
-          
-        }finally{
-          this.cdr.detectChanges();
-        }
+        await this._categoryService.editCategory(this.categoryData.id, this.categoryData.name);
       } else {
-        try {
-          await this._categoryService.createCategory(this.categoryData.name);
-          
-        } catch (error) {
-          
-        }finally{
-          this.cdr.detectChanges();
-        }
+        await this._categoryService.createCategory(this.categoryData.name);
       }
       this.cancelEdit();
       await this.loadCategories();
-
     } catch (error) {
       alert('Error al guardar la categoría. Verifique su conexión o sesión.');
     } finally {
-      this.isLoading = false; 
+      this.isLoading = false;
+      this.cdr.detectChanges();
     }
   }
 

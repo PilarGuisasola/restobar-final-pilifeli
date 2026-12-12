@@ -90,7 +90,7 @@ export class Profile implements OnInit {
     try {
       await this.profileService.deleteMyAccount();
       localStorage.clear();
-      this.router.navigate(['/login']);
+      this.router.navigate(['/restaurant-page']);
 
     } catch (e) {
       alert('No se pudo eliminar la cuenta.');

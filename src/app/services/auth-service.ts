@@ -83,7 +83,7 @@ export class AuthService {
     }
 
     localStorage.removeItem('token');
-    this.router.navigate(['/login']);
+    this.router.navigate(['/login-owner']);
   }
 
   private revisionToken(): ReturnType<typeof setInterval> {

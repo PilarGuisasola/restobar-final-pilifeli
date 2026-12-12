@@ -88,7 +88,7 @@ export class CategoryService {
 
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-      return await res.json();
+        // La API puede responder sin cuerpo, por eso no se hace res.json()
 
     } catch (error) {
       console.error(error);
@@ -109,7 +109,7 @@ export class CategoryService {
 
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-      return await res.json();
+      // La API puede responder sin cuerpo, por eso no se hace res.json()
 
     } catch (error) {
       console.error(error);
@@ -128,8 +128,8 @@ export class CategoryService {
       );
 
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return await res.json();   // Return the response JSON if needed
-      // return res.ok;  // Or simply return true if deletion was successful
+      
+      // La API puede responder sin cuerpo, por eso no se hace res.json()
 
     } catch (error) {
       console.error(error);

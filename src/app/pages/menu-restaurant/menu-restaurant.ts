@@ -6,6 +6,7 @@ import { RestaurantService } from '../../services/restaurant-service';
 import { CategoryService } from '../../services/categories-service';
 import { FormsModule } from '@angular/forms';
 import { Products } from '../../services/products-service';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   selector: 'app-menu-restaurant',
@@ -22,6 +23,7 @@ export class MenuRestaurantPage implements OnInit {
  cdr = inject(ChangeDetectorRef);
   private route = inject(ActivatedRoute);
   private menuService = inject(MenuService);
+  private authService = inject(AuthService);
 
   restaurantId = this.route.snapshot.params['id'];
 
@@ -33,14 +35,16 @@ export class MenuRestaurantPage implements OnInit {
   products: any[] = [];
 
 
-  constructor() {
-    this.isOwner = localStorage.getItem('role') === 'owner';
+    constructor() {
+    // Solo es dueño si está logueado Y el menú que mira es el suyo
+    const myId = this.authService.getUserIdFromToken();
+    this.isOwner = myId !== null && String(myId) === String(this.restaurantId);
   }
 
   async ngOnInit() {
     this.categoryList = await this.categoryService.getAllCategories(this.restaurantId);
     let rawProducts = [];
-    if(localStorage.getItem("token")) {
+        if (this.isOwner) {
       rawProducts = await this._productService.getMyProducts();
     }else{
       rawProducts = await this._productService.getProductsById(Number(this.restaurantId));
