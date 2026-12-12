@@ -1,52 +1,81 @@
-<main id="container" class="card">
-    <h1>Registrarse</h1>
-    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
-      <div>
+<main class="page page-narrow">
+
+  <app-back-button link="/login-owner" label="Volver al login"></app-back-button>
+
+  <section class="card auth-card">
+    <header class="auth-header">
+      <div class="auth-icon"><i class="fa-solid fa-user-plus"></i></div>
+      <h1>Crear cuenta</h1>
+      <p class="page-subtitle">Registrá tu restaurante para cargar tu menú.</p>
+    </header>
+
+    <form class="form" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="field">
         <label for="restaurantName">Nombre del restaurante</label>
-        <input id="restaurantName" formControlName="restaurantName" required="true">
-      </div>
-      <div>
-        <label>Nombre</label>
-        <input formControlName="firstName" type="text" required="true">
-        @if (registerForm.get('firstName')?.invalid && !registerForm.get('firstName')?.pristine) {
+        <input id="restaurantName" formControlName="restaurantName" type="text">
+        @if (registerForm.get('restaurantName')?.invalid && !registerForm.get('restaurantName')?.pristine) {
           <p class="error">Este campo es obligatorio.</p>
         }
       </div>
-      <div>
-        <label>Apellido</label>
-        <input formControlName="lastName" type="text" required="true">
-        @if (registerForm.get('lastName')?.invalid && !registerForm.get('lastName')?.pristine) {
-          <p class="error">Este campo es obligatorio.</p>
-        }
+
+      <div class="field-row">
+        <div class="field">
+          <label for="firstName">Nombre</label>
+          <input id="firstName" formControlName="firstName" type="text">
+          @if (registerForm.get('firstName')?.invalid && !registerForm.get('firstName')?.pristine) {
+            <p class="error">Este campo es obligatorio.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="lastName">Apellido</label>
+          <input id="lastName" formControlName="lastName" type="text">
+          @if (registerForm.get('lastName')?.invalid && !registerForm.get('lastName')?.pristine) {
+            <p class="error">Este campo es obligatorio.</p>
+          }
+        </div>
       </div>
-      <div>
-        <label>Dirección</label>
-        <input formControlName="address" type="text">
+
+      <div class="field">
+        <label for="address">Dirección</label>
+        <input id="address" formControlName="address" type="text">
         @if (registerForm.get('address')?.invalid && !registerForm.get('address')?.pristine) {
           <p class="error">Este campo es obligatorio.</p>
         }
       </div>
-      <div>
-        <label>Teléfono</label>
-        <input formControlName="phoneNumber" type="tel" required="true">
+
+      <div class="field">
+        <label for="phoneNumber">Teléfono</label>
+        <input id="phoneNumber" formControlName="phoneNumber" type="tel" placeholder="Ej: 3415551234">
         @if (registerForm.get('phoneNumber')?.invalid && !registerForm.get('phoneNumber')?.pristine) {
           <p class="error">Este campo es obligatorio.</p>
         }
       </div>
-      <div>
-        <label>Contraseña</label>
-        <input formControlName="password" type="password">
+
+      <div class="field">
+        <label for="password">Contraseña</label>
+        <input id="password" formControlName="password" type="password">
         @if (registerForm.get('password')?.invalid && !registerForm.get('password')?.pristine) {
-          <p class="error">Debe colocar una contraseña de al menos 4 caracteres.</p>
+          <p class="error">Debe colocar una contraseña.</p>
         }
       </div>
-      <button [disabled]="isLoading || registerForm.invalid">Registrarse</button>
-      @if(isLoading){
+
+      <button type="submit" class="btn btn-primary btn-block" [disabled]="isLoading || registerForm.invalid">
+        Registrarse
+      </button>
+
+      @if (isLoading) {
         <app-spinner></app-spinner>
       }
+
       @if (errorRegister) {
-        <p class="error">Error indeterminado, intente nuevamente.</p>
+        <p class="error">No se pudo crear la cuenta. Intentá nuevamente.</p>
       }
-      <p>Ya tenés cuenta? <a routerLink="/login-owner">Logeate</a></p>
+
+      <p class="form-footer">
+        ¿Ya tenés cuenta? <a routerLink="/login-owner">Iniciá sesión</a>
+      </p>
     </form>
+  </section>
+
 </main>

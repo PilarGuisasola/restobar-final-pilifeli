@@ -1,79 +1,58 @@
-<main class="container">
+<main class="page page-detail">
 
-  @if (!isLoading && product) {
+  @if (isLoading) {
+    <app-spinner></app-spinner>
+  } @else if (product) {
 
-    <article class="product-card">
+    <app-back-button [link]="'/menu/' + product.userId" label="Volver al menú"></app-back-button>
 
+    <article class="card product-card">
       <header class="product-header">
-
-        <div class="badges-row">
+        <div class="badges">
           @if (product.featured) {
-            <span class="badge">
-              <i class="fa-solid fa-star"></i> Destacado
-            </span>
+            <span class="badge badge-featured"><i class="fa-solid fa-star"></i> Destacado</span>
           }
           @if (product.hasHappyHour) {
-            <span class="badge happy-badge">
-              <i class="fa-solid fa-champagne-glasses"></i> Happy Hour
-            </span>
+            <span class="badge badge-happy"><i class="fa-solid fa-clock"></i> Happy Hour</span>
           }
           @if (product.discount && product.discount > 0) {
-            <span class="badge discount-badge">
-              -{{ product.discount }}% OFF
-            </span>
+            <span class="badge badge-discount"><i class="fa-solid fa-tag"></i> {{ product.discount }}% OFF</span>
           }
         </div>
 
-        <div class="title-section">
-          <span class="category-label">{{ product.categoryName || 'Sin Categoría' }}</span>
-          <h1 class="product-title">{{ product.name }}</h1>
-        </div>
+        <p class="eyebrow">{{ product.categoryName || 'Sin categoría' }}</p>
+        <h1 class="product-title">{{ product.name }}</h1>
 
-        <div class="price-wrapper">
+        <div class="price">
           @if (product.discount && product.discount > 0) {
-            <span class="price-original text-crossed">
-              $ {{ product.price | number:'1.0-0' }}
-            </span>
-            <span class="price-final">
-              $ {{ (product.price - (product.price * product.discount / 100)) | number:'1.0-0' }}
-            </span>
+            <span class="old-price">$ {{ product.price | number:'1.0-0' }}</span>
+            <span class="new-price">$ {{ (product.price - (product.price * product.discount / 100)) | number:'1.0-0' }}</span>
           } @else {
-            <span class="price-final">$ {{ product.price | number:'1.0-0' }}</span>
+            <span class="new-price">$ {{ product.price | number:'1.0-0' }}</span>
           }
         </div>
-
       </header>
 
-      <hr class="divider">
-
       <section class="product-body">
-        <h3>Detalles</h3>
-        <p class="description">
-          {{ product.description || 'Este producto no cuenta con una descripción detallada por el momento.' }}
-        </p>
+        <h2>Descripción</h2>
+        <p>{{ product.description || 'Este producto no tiene descripción por el momento.' }}</p>
       </section>
-
-      <div class="spacer"></div>
-
     </article>
 
-    <section class="cart-controls-container">
-
+    <section class="cart-bar">
       <div class="quantity-selector">
-        <button class="btn-qty" (click)="decreaseQty()" [disabled]="quantity <= 1">
+        <button type="button" class="qty-btn" (click)="decreaseQty()" [disabled]="quantity <= 1" aria-label="Restar uno">
           <i class="fa-solid fa-minus"></i>
         </button>
-
         <span class="qty-number">{{ quantity }}</span>
-
-        <button class="btn-qty" (click)="increaseQty()">
+        <button type="button" class="qty-btn" (click)="increaseQty()" aria-label="Sumar uno">
           <i class="fa-solid fa-plus"></i>
         </button>
       </div>
 
-      <button class="btn-add-cart" (click)="addToCart()">
-        <span class="btn-label">Agregar al pedido</span>
-        <span class="total-price">
+      <button type="button" class="btn btn-primary add-btn" (click)="addToCart()">
+        <span>Agregar al pedido</span>
+        <span class="add-total">
           @if (product.discount > 0) {
             $ {{ ((product.price - (product.price * product.discount / 100)) * quantity) | number:'1.0-0' }}
           } @else {
@@ -81,14 +60,14 @@
           }
         </span>
       </button>
-
     </section>
 
-  } @else if (!isLoading && error) {
-    <div class="error-container">
-      <h3><i class="fa-solid fa-face-frown"></i> Ups...</h3>
-      <p>No pudimos encontrar el producto.</p>
-    </div>
+  } @else if (error) {
+    <app-back-button link="/restaurant-page" label="Restaurantes"></app-back-button>
+    <p class="empty-state">
+      <i class="fa-solid fa-face-frown"></i>
+      No pudimos encontrar el producto.
+    </p>
   }
 
 </main>

@@ -4,11 +4,12 @@ import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../services/auth-service';
 import { RestaurantService } from '../../services/restaurant-service';
 import { Spinner } from '../../components/spinner/spinner';
+import { BackButton } from '../../components/back-button/back-button';
 
 
 @Component({
   selector: 'app-login-owner',
-  imports: [FormsModule, RouterModule, Spinner],
+  imports: [FormsModule, RouterModule, Spinner, BackButton],
   templateUrl: './login-owner.html',
   styleUrl: './login-owner.css'
 })

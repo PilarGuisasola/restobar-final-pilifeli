@@ -1,64 +1,81 @@
-<main id="container" class="card">
-  @if (isEditMode) {
-    <h2>Editar producto</h2>
-  } @else {
-    <h2>Nuevo producto</h2>
-  }
+<main class="page page-narrow">
 
-  <form [formGroup]="productForm" (ngSubmit)="saveProduct()">
-    @if (isEditMode) {
-      <div>
-        <label for="id">ID</label>
-        <input id="id" type="text" [value]="currentProductId" disabled>
+  <app-back-button [link]="menuLink" label="Volver a mi menú"></app-back-button>
+
+  <header class="page-header">
+    <p class="eyebrow">Administración</p>
+    <h1 class="page-title">{{ isEditMode ? 'Editar producto' : 'Nuevo producto' }}</h1>
+  </header>
+
+  <section class="card">
+    <form class="form" [formGroup]="productForm" (ngSubmit)="saveProduct()">
+
+      @if (isEditMode) {
+        <div class="field">
+          <label for="id">ID</label>
+          <input id="id" type="text" [value]="currentProductId" disabled>
+        </div>
+      }
+
+      <div class="field">
+        <label for="name">Nombre*</label>
+        <input id="name" formControlName="name" placeholder="Ej: Milanesa napolitana">
       </div>
-    }
 
-    <div>
-      <label for="name">Nombre*</label>
-      <input id="name" formControlName="name">
-    </div>
+      <div class="field">
+        <label for="description">Descripción*</label>
+        <input id="description" formControlName="description" placeholder="Ej: Con papas fritas">
+      </div>
 
-    <div>
-      <label for="description">Descripción*</label>
-      <input id="description" formControlName="description">
-    </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="price">Precio*</label>
+          <input id="price" type="number" min="1" step="1" placeholder="Ej: 8000" formControlName="price">
+        </div>
 
-    <div>
-      <label for="price">Precio*</label>
-      <input id="price" type="number" formControlName="price" step="0.01">
-    </div>
+        <div class="field">
+          <label for="discount">Descuento (%)</label>
+          <input id="discount" type="number" min="0" max="100" step="1" formControlName="discount">
+        </div>
+      </div>
 
-    <div>
-      <label for="categoryId">Categoría</label>
-      <select id="categoryId" formControlName="categoryId">
-        @for (r of categories; track r.id) {
-          <option [value]="r.id">{{ r.name }}</option>
+      <div class="field">
+        <label for="categoryId">Categoría*</label>
+        <select id="categoryId" formControlName="categoryId">
+          <option value="" disabled>Elegí una categoría</option>
+          @for (r of categories; track r.id) {
+            <option [value]="r.id">{{ r.name }}</option>
+          }
+        </select>
+        @if (categories.length === 0) {
+          <p class="subtext">Primero creá una categoría desde "Categorías".</p>
         }
-      </select>
-    </div>
+      </div>
 
-    <div>
-      <label for="discount">Descuento</label>
-      <input id="discount" formControlName="discount">
-    </div>
+      <div class="toggle-row">
+        <label class="toggle-label" for="hasHappyHour">
+          <i class="fa-solid fa-clock"></i> Happy Hour
+        </label>
+        <label class="switch">
+          <input id="hasHappyHour" type="checkbox" formControlName="hasHappyHour">
+          <span class="slider"></span>
+        </label>
+      </div>
 
-    <div class="toggle-row">
-      <label class="switch">
-        <input id="hasHappyHour" type="checkbox" formControlName="hasHappyHour">
-        <span class="slider"></span>
-      </label>
-      <label class="toggle-label" for="hasHappyHour">Happy Hour</label>
-    </div>
+      <div class="toggle-row">
+        <label class="toggle-label" for="featured">
+          <i class="fa-solid fa-star"></i> Producto destacado
+        </label>
+        <label class="switch">
+          <input id="featured" type="checkbox" formControlName="featured">
+          <span class="slider"></span>
+        </label>
+      </div>
 
-    <div>
-      <label>
-        <input type="checkbox" formControlName="featured">
-        Producto destacado
-      </label>
-    </div>
+      <button type="submit" class="btn btn-primary btn-block" [disabled]="productForm.invalid || isLoading">
+        {{ isEditMode ? 'Guardar cambios' : 'Crear producto' }}
+      </button>
+    </form>
+  </section>
 
-    <button type="submit" [disabled]="productForm.invalid">
-      {{ isEditMode ? 'Guardar cambios' : 'Crear Producto' }}
-    </button>
-  </form>
 </main>

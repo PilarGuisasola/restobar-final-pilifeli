@@ -4,13 +4,15 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MenuService } from '../../services/menu-service';
 import { RestaurantService } from '../../services/restaurant-service';
 import { CategoryService } from '../../services/categories-service';
-import { FormsModule } from '@angular/forms';
 import { Products } from '../../services/products-service';
 import { AuthService } from '../../services/auth-service';
+import { CartService } from '../../services/cart-service';
+import { BackButton } from '../../components/back-button/back-button';
+import { Spinner } from '../../components/spinner/spinner';
 
 @Component({
   selector: 'app-menu-restaurant',
-  imports: [FormsModule, DecimalPipe],
+  imports: [DecimalPipe, BackButton, Spinner],
   templateUrl: './menu-restaurant.html',
   styleUrl: './menu-restaurant.css'
 })
@@ -24,8 +26,13 @@ export class MenuRestaurantPage implements OnInit {
   private route = inject(ActivatedRoute);
   private menuService = inject(MenuService);
   private authService = inject(AuthService);
+  private cartService = inject(CartService);
 
   restaurantId = this.route.snapshot.params['id'];
+
+  restaurantName = '';   // nombre que se muestra como título
+  cartCount = 0;         // cantidad de productos en el carrito
+  loading = true;        // mientras carga, mostramos el spinner
 
   selectedCategory: string = "";
   categoryList: any[] = [];
@@ -42,6 +49,15 @@ export class MenuRestaurantPage implements OnInit {
   }
 
   async ngOnInit() {
+    this.cartCount = this.cartService.getTotalItems();
+
+    try {
+      const restaurant = await this.restaurantService.getRestaurantById(Number(this.restaurantId));
+      this.restaurantName = restaurant.restaurantName;
+    } catch (error) {
+      console.error(error);
+    }
+
     this.categoryList = await this.categoryService.getAllCategories(this.restaurantId);
     let rawProducts = [];
         if (this.isOwner) {
@@ -56,6 +72,7 @@ export class MenuRestaurantPage implements OnInit {
         isFavorite: this.menuService.isFavorite(prod.id)
       }
     })
+    this.loading = false;
     this.cdr.detectChanges();
   }
 
@@ -67,6 +84,15 @@ export class MenuRestaurantPage implements OnInit {
     return this.products.filter((item: any) =>
       String(item.categoryId) === String(this.selectedCategory)
     );
+  }
+
+  // Filtro por categoría con los botones "chip"
+  selectCategory(id: any) {
+    this.selectedCategory = id === '' ? '' : String(id);
+  }
+
+  isSelected(id: any): boolean {
+    return this.selectedCategory === (id === '' ? '' : String(id));
   }
 
   goToNewProduct() {

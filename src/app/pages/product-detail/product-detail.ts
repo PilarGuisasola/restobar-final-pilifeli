@@ -1,12 +1,14 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {  CartService } from '../../services/cart-service';
-import { DecimalPipe } from '@angular/common';;
+import { DecimalPipe } from '@angular/common';
+import { BackButton } from '../../components/back-button/back-button';
+import { Spinner } from '../../components/spinner/spinner';
 import { Products} from '../../services/products-service';
 
 @Component({
   selector: 'app-product-detail',
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, BackButton, Spinner],
   templateUrl: './product-detail.html',
   styleUrl: './product-detail.css',
 })

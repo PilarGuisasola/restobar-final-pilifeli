@@ -1,25 +1,71 @@
-<main class="container">
-    <h2>Restaurantes disponibles</h2>
-    @if(loading){
-      <app-spinner></app-spinner>
-    }
-    @else{
-    @for(rest of restaurants; track rest.id){
-      <article class="restaurant-item">
-        <div class="info">
-          <h3>{{ rest.restaurantName }}</h3>
-          <p>{{ rest.address }}</p>
-        </div>
-    
-        <button class="btn" (click)="goToRestaurant(rest.id)">
-          Ver menú
-        </button>
-      </article>
-    }
-    @if(!isOwner){
-      <a routerLink="login-owner" class="owner-link">Ingresar como propietario</a>
-    }
-    }
-</main>
+<main class="page">
 
-  
+  <header class="hero">
+    <p class="eyebrow">Restobar</p>
+    <h1 class="page-title">Elegí dónde comer</h1>
+    <p class="page-subtitle">Mirá el menú de cada restaurante y armá tu pedido.</p>
+
+    <div class="hero-actions">
+      @if (myId) {
+        <button type="button" class="btn btn-secondary" (click)="goToMyPanel()">
+          <i class="fa-solid fa-screwdriver-wrench"></i> Ir a mi panel
+        </button>
+      } @else {
+        <a routerLink="/login-owner" class="btn btn-secondary">
+          <i class="fa-solid fa-store"></i> Soy dueño de un restaurante
+        </a>
+      }
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input
+        type="search"
+        name="search"
+        placeholder="Buscar por nombre o dirección"
+        aria-label="Buscar restaurante"
+        [(ngModel)]="search">
+    </div>
+
+    <button type="button" class="btn btn-ghost" (click)="toggleShowAll()">
+      @if (showAll) {
+        <i class="fa-solid fa-filter"></i> Ver solo con menú
+      } @else {
+        <i class="fa-solid fa-list"></i> Ver todos ({{ allRestaurants.length }})
+      }
+    </button>
+  </section>
+
+  @if (loading) {
+    <app-spinner></app-spinner>
+  } @else {
+    <p class="results-count">{{ visibleRestaurants.length }} restaurantes</p>
+
+    <section class="restaurant-grid">
+      @for (rest of visibleRestaurants; track rest.id) {
+        <article class="restaurant-card">
+          <div class="avatar">{{ initial(rest.restaurantName) }}</div>
+
+          <div class="info">
+            <h3>{{ rest.restaurantName }}</h3>
+            @if (rest.address) {
+              <p><i class="fa-solid fa-location-dot"></i> {{ rest.address }}</p>
+            }
+          </div>
+
+          <button type="button" class="btn btn-primary" (click)="goToRestaurant(rest.id)">
+            Ver menú <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </article>
+      } @empty {
+        <p class="empty-state">
+          <i class="fa-solid fa-utensils"></i>
+          No encontramos restaurantes con ese nombre.
+        </p>
+      }
+    </section>
+  }
+
+</main>

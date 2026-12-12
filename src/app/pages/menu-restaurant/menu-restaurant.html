@@ -1,128 +1,152 @@
-<main class="container">
-  <h2 class="page-title">Menú del restaurante</h2>
+<main class="page">
 
   @if (!isOwner) {
-    <div class="filter-container">
-      <select class="category-select" [(ngModel)]="selectedCategory">
-        <option value="">Todas las categorías</option>
-        @for (cat of categoryList; track cat.id) {
-          <option [value]="cat.id">{{ cat.name }}</option>
-        }
-      </select>
-    </div>
+    <app-back-button link="/restaurant-page" label="Restaurantes"></app-back-button>
   }
 
-  @if (products && filteredItems.length > 0) {
-    <div class="menu-grid">
-      @for (item of filteredItems; track item.id) {
-        <article class="menu-card" [class.highlight-fav]="item.isFavorite">
-          <div class="card-content">
-            <div class="card-header">
-              <h3 class="product-name">{{ item.name }}</h3>
+  <header class="page-header">
+    <p class="eyebrow">{{ isOwner ? 'Tu menú' : 'Menú' }}</p>
+    <h1 class="page-title">{{ restaurantName || 'Menú del restaurante' }}</h1>
+  </header>
 
-              @if (!isOwner) {
-                <button
-                  class="btn-favorite"
-                  [class.active]="item.isFavorite"
-                  (click)="toggleFavorite($event, item.id)">
-                  @if (item.isFavorite) {
-                    <i class="fa-solid fa-heart"></i>
-                  } @else {
-                    <i class="fa-regular fa-heart"></i>
-                  }
-                </button>
-              }
-            </div>
-
-            <div class="badges-container">
-              @if (item.hasHappyHour) {
-                <span class="badge badge-happy">
-                  <i class="fa-solid fa-clock"></i> Happy Hour
-                </span>
-              }
-
-              @if (item.featured) {
-                <span class="badge">Destacado</span>
-              }
-
-              @if (item.discount && item.discount > 0) {
-                <span class="badge badge-discount">
-                  <i class="fa-solid fa-tag"></i> {{ item.discount }}% OFF
-                </span>
-              }
-            </div>
-
-            <div class="price-row">
-              @if (item.discount && item.discount > 0) {
-                <span class="old-price">$ {{ item.price | number:'1.0-0' }}</span>
-                <span class="new-price">
-                  $ {{ item.price - (item.price * item.discount / 100) | number:'1.0-0' }}
-                </span>
-              } @else {
-                <p class="regular-price">$ {{ item.price | number:'1.0-0' }}</p>
-              }
-            </div>
-
-                <button type="button" class="link-detail" (click)="viewDetail(item.id)">
-                  Ver detalle <i class="fa-solid fa-arrow-right"></i>
-                </button>
-          </div>
-
-          @if (isOwner) {
-            <div class="owner-actions">
-              <button class="btn-action btn-edit" (click)="editProduct(item.id)">
-                <i class="fa-solid fa-pen-to-square"></i> Editar
-              </button>
-              <button class="btn-action btn-delete" (click)="deleteProduct(item.id)">
-                <i class="fa-solid fa-trash-can"></i> Eliminar
-              </button>
-            </div>
-          }
-        </article>
-      }
-    </div>
-  } @else {
-    <div class="empty-state">
-      @if (selectedCategory !== '') {
-        <p>No hay productos en esta categoría.</p>
-      } @else {
-        <p>No hay productos en el menú todavía.</p>
-      }
-    </div>
-  }
-
+  <!-- Panel del dueño -->
   @if (isOwner) {
     <section class="admin-panel">
-      <h3><i class="fa-solid fa-screwdriver-wrench"></i> Panel de Administración</h3>
+      <h2 class="admin-title">
+        <i class="fa-solid fa-screwdriver-wrench"></i> Panel de administración
+      </h2>
 
       <div class="admin-grid">
-        <button class="btn-admin btn-primary" (click)="goToNewProduct()">
-          <i class="fa-solid fa-square-plus"></i> Nuevo Producto
+        <button type="button" class="btn btn-primary" (click)="goToNewProduct()">
+          <i class="fa-solid fa-plus"></i> Nuevo producto
         </button>
-
-        <button class="btn-admin btn-secondary" (click)="goToCategories()">
+        <button type="button" class="btn btn-secondary" (click)="goToCategories()">
           <i class="fa-solid fa-folder-open"></i> Categorías
         </button>
-
-        <button class="btn-admin btn-danger-outline" (click)="goToProfile()">
-          <i class="fa-solid fa-gear"></i> Mi Cuenta
+        <button type="button" class="btn btn-secondary" (click)="goToRest()">
+          <i class="fa-solid fa-store"></i> Ver restaurantes
         </button>
-
-        <button class="btn-admin btn-danger" (click)="logout()">
+        <button type="button" class="btn btn-secondary" (click)="goToProfile()">
+          <i class="fa-solid fa-gear"></i> Mi cuenta
+        </button>
+        <button type="button" class="btn btn-danger" (click)="logout()">
           <i class="fa-solid fa-right-from-bracket"></i> Salir
         </button>
       </div>
     </section>
-  } @else {
-    <div class="fab-container">
-      <button class="btn-cart-fab" (click)="goToCart()">
-        <i class="fa-solid fa-cart-shopping"></i>
-      </button>
+  }
 
-      <button class="btn-restaurant" (click)="goToRest()">
-        <i class="fa-solid fa-arrow-left"></i>
+  <!-- Filtro por categoría (solo clientes) -->
+  @if (!isOwner && categoryList.length > 0) {
+    <nav class="category-chips" aria-label="Filtrar por categoría">
+      <button type="button" class="chip" [class.active]="isSelected('')" (click)="selectCategory('')">
+        Todas
       </button>
-    </div>
+      @for (cat of categoryList; track cat.id) {
+        <button type="button" class="chip" [class.active]="isSelected(cat.id)" (click)="selectCategory(cat.id)">
+          {{ cat.name }}
+        </button>
+      }
+    </nav>
+  }
+
+  @if (loading) {
+    <app-spinner></app-spinner>
+  } @else if (filteredItems.length > 0) {
+    <section class="menu-grid">
+      @for (item of filteredItems; track item.id) {
+        <article class="menu-card" [class.is-featured]="item.featured" [class.is-fav]="item.isFavorite">
+
+          <div class="card-top">
+            <div class="badges">
+              @if (item.featured) {
+                <span class="badge badge-featured"><i class="fa-solid fa-star"></i> Destacado</span>
+              }
+              @if (item.hasHappyHour) {
+                <span class="badge badge-happy"><i class="fa-solid fa-clock"></i> Happy Hour</span>
+              }
+              @if (item.discount && item.discount > 0) {
+                <span class="badge badge-discount"><i class="fa-solid fa-tag"></i> {{ item.discount }}% OFF</span>
+              }
+            </div>
+
+            @if (!isOwner) {
+              <button
+                type="button"
+                class="btn-favorite"
+                [class.active]="item.isFavorite"
+                [attr.aria-label]="item.isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos'"
+                (click)="toggleFavorite($event, item.id)">
+                @if (item.isFavorite) {
+                  <i class="fa-solid fa-heart"></i>
+                } @else {
+                  <i class="fa-regular fa-heart"></i>
+                }
+              </button>
+            }
+          </div>
+
+          <h3 class="product-name">{{ item.name }}</h3>
+
+          @if (item.description) {
+            <p class="product-desc">{{ item.description }}</p>
+          }
+
+          @if (item.categoryName) {
+            <span class="product-cat">{{ item.categoryName }}</span>
+          }
+
+          <div class="card-bottom">
+            <div class="price">
+              @if (item.discount && item.discount > 0) {
+                <span class="old-price">$ {{ item.price | number:'1.0-0' }}</span>
+                <span class="new-price">$ {{ item.price - (item.price * item.discount / 100) | number:'1.0-0' }}</span>
+              } @else {
+                <span class="new-price">$ {{ item.price | number:'1.0-0' }}</span>
+              }
+            </div>
+
+            @if (isOwner) {
+              <div class="owner-actions">
+                <button type="button" class="icon-btn" title="Editar" aria-label="Editar" (click)="editProduct(item.id)">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <button type="button" class="icon-btn danger" title="Eliminar" aria-label="Eliminar" (click)="deleteProduct(item.id)">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            } @else {
+              <button type="button" class="btn btn-secondary btn-sm" (click)="viewDetail(item.id)">
+                Ver detalle <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            }
+          </div>
+
+        </article>
+      }
+    </section>
+  } @else {
+    <p class="empty-state">
+      <i class="fa-solid fa-bowl-food"></i>
+      @if (selectedCategory !== '') {
+        No hay productos en esta categoría.
+      } @else if (isOwner) {
+        Todavía no cargaste productos. Tocá "Nuevo producto" para empezar.
+      } @else {
+        Este restaurante todavía no tiene productos.
+      }
+    </p>
+  }
+
+  <!-- Botón flotante del carrito (solo clientes) -->
+  @if (!isOwner) {
+    <button type="button" class="cart-fab" (click)="goToCart()" aria-label="Ver carrito">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span>Mi pedido</span>
+      @if (cartCount > 0) {
+        <span class="cart-count">{{ cartCount }}</span>
+      }
+    </button>
   }
 
 </main>

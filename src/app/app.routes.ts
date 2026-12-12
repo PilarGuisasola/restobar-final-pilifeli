@@ -34,8 +34,7 @@ export const routes: Routes = [
   },
   {
     path: 'restaurant-page',
-    component: RestaurantMenuPage,
-    canActivate: [publicGuard]
+    component: RestaurantMenuPage
   },
   
   {

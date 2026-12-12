@@ -1,12 +1,13 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { RegisterData, UsersService } from '../../services/users-services';
 import { Spinner } from '../../components/spinner/spinner';
+import { BackButton } from '../../components/back-button/back-button';
 
 @Component({
   selector: 'app-register-page',
-  imports: [RouterModule, FormsModule, Spinner, ReactiveFormsModule],
+  imports: [RouterModule, ReactiveFormsModule, Spinner, BackButton],
   templateUrl: './register-client.html',
   styleUrl: './register-client.css'
 })

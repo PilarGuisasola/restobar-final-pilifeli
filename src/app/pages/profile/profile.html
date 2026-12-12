@@ -1,72 +1,82 @@
-<main class="container">
-  <header class="header">
-    <h2>Mi Perfil y Restaurante</h2>
+<main class="page page-narrow">
+
+  <app-back-button [link]="menuLink" label="Volver a mi menú"></app-back-button>
+
+  <header class="page-header">
+    <p class="eyebrow">Administración</p>
+    <h1 class="page-title">Mi cuenta</h1>
+    <p class="page-subtitle">Editá los datos de tu restaurante.</p>
   </header>
 
-  <section class="form-card">
-    <h3>Editar Datos</h3>
+  <section class="card">
+    <form class="form" (ngSubmit)="updateProfile(profileForm)" #profileForm="ngForm">
 
-    <form (ngSubmit)="updateProfile(profileForm)" #profileForm="ngForm">
-
-      <div>
-        <label for="restaurantName">Nombre del Restaurante*</label>
-        <input id="restaurantName" name="restaurantName" type="text" [(ngModel)]="profileData.restaurantName" required="true" minlength="2" maxlength="40" #restName="ngModel">
-        @if(restName.dirty && restName.invalid) {
+      <div class="field">
+        <label for="restaurantName">Nombre del restaurante*</label>
+        <input id="restaurantName" name="restaurantName" type="text" [(ngModel)]="profileData.restaurantName" required minlength="2" maxlength="40" #restName="ngModel">
+        @if (restName.dirty && restName.invalid) {
           <p class="error">El nombre del restaurante es obligatorio.</p>
         }
       </div>
 
-      <div>
-        <label for="firstName">Nombre (Dueño)*</label>
-        <input id="firstName" name="firstName" type="text" [(ngModel)]="profileData.firstName" required="true" minlength="2" maxlength="30" #firstField="ngModel">
-        @if(firstField.dirty && firstField.invalid) {
-          <p class="error">El nombre es obligatorio y debe tener al menos 2 caracteres.</p>
+      <div class="field-row">
+        <div class="field">
+          <label for="firstName">Nombre (dueño)*</label>
+          <input id="firstName" name="firstName" type="text" [(ngModel)]="profileData.firstName" required minlength="2" maxlength="30" #firstField="ngModel">
+          @if (firstField.dirty && firstField.invalid) {
+            <p class="error">Mínimo 2 caracteres.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="lastName">Apellido*</label>
+          <input id="lastName" name="lastName" type="text" [(ngModel)]="profileData.lastName" required minlength="2" maxlength="30" #lastField="ngModel">
+          @if (lastField.dirty && lastField.invalid) {
+            <p class="error">El apellido es obligatorio.</p>
+          }
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="address">Dirección del local*</label>
+        <input id="address" name="address" type="text" [(ngModel)]="profileData.address" required minlength="5" maxlength="60" #addressField="ngModel">
+        @if (addressField.dirty && addressField.invalid) {
+          <p class="error">La dirección es obligatoria (mínimo 5 caracteres).</p>
         }
       </div>
 
-      <div>
-        <label for="lastName">Apellido*</label>
-        <input id="lastName" name="lastName" type="text" [(ngModel)]="profileData.lastName" required="true" minlength="2" maxlength="30" #lastField="ngModel">
-        @if(lastField.dirty && lastField.invalid) {
-          <p class="error">El apellido es obligatorio.</p>
-        }
-      </div>
-
-      <div>
-        <label for="address">Dirección del Local*</label>
-        <input id="address" name="address" type="text" [(ngModel)]="profileData.address" required="true" minlength="5" maxlength="60" #addressField="ngModel">
-        @if(addressField.dirty && addressField.invalid) {
-          <p class="error">La dirección es obligatoria y debe tener al menos 5 caracteres.</p>
-        }
-      </div>
-
-      <div>
+      <div class="field">
         <label for="phoneNumber">Teléfono*</label>
-        <input id="phoneNumber" name="phoneNumber" type="tel" [(ngModel)]="profileData.phoneNumber" required="true" minlength="6" maxlength="20" #phoneField="ngModel">
-        @if(phoneField.dirty && phoneField.invalid) {
+        <input id="phoneNumber" name="phoneNumber" type="tel" [(ngModel)]="profileData.phoneNumber" required minlength="6" maxlength="20" #phoneField="ngModel">
+        @if (phoneField.dirty && phoneField.invalid) {
           <p class="error">El teléfono es obligatorio.</p>
         }
       </div>
 
-      <div>
+      <div class="field">
         <label for="password">Nueva contraseña</label>
         <input id="password" name="password" type="password" [(ngModel)]="profileData.password" minlength="4" maxlength="40">
-        <p class="subtext">Dejar en blanco para no modificar la clave.</p>
+        <p class="subtext">Dejalo en blanco para no cambiar la contraseña.</p>
       </div>
 
-      <button [disabled]="profileForm.invalid || isLoading">
-        Guardar Cambios
+      <button type="submit" class="btn btn-primary btn-block" [disabled]="profileForm.invalid || isLoading">
+        Guardar cambios
       </button>
 
+      @if (errorEnBack) {
+        <p class="error">No se pudieron guardar los cambios.</p>
+      }
     </form>
   </section>
 
-  <hr>
-
-  <section class="danger">
-    <h3>Eliminar Cuenta</h3>
-    <p>Esta accion eliminará tu usuario, restaurante y todos los productos.</p>
-    <button class="danger-btn" (click)="deleteAccount()">Eliminar mi cuenta permanente</button>
+  <section class="danger-zone">
+    <div>
+      <h2>Eliminar cuenta</h2>
+      <p>Se borran tu usuario, tu restaurante y todos tus productos. No se puede deshacer.</p>
+    </div>
+    <button type="button" class="btn btn-danger" (click)="deleteAccount()">
+      <i class="fa-solid fa-trash-can"></i> Eliminar mi cuenta
+    </button>
   </section>
 
 </main>

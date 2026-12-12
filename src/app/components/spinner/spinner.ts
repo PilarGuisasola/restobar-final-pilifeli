@@ -15,7 +15,7 @@ import { Component } from '@angular/core';
       left: 0;
       width: 100%;
       height: 100%;
-      background-color: rgba(255, 255, 255, 0.7);
+      background-color: rgba(11, 11, 12, 0.7);
       z-index: 9999; 
       display: flex;
       justify-content: center;
@@ -27,8 +27,8 @@ import { Component } from '@angular/core';
     .spinner {
       width: 50px;
       height: 50px;
-      border: 5px solid #f3f3f3;
-      border-top: 5px solid #007bff; 
+      border: 4px solid #2a2a2f;
+      border-top: 4px solid #f4f4f5;
       border-radius: 50%;
       animation: spin 1s linear infinite;
     }

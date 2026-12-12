@@ -1,59 +1,57 @@
-<main class="cart-container">
-  <header class="header">
-    <h2>Tu Pedido</h2>
+<main class="page page-cart">
+
+  <app-back-button label="Seguir comprando"></app-back-button>
+
+  <header class="page-header">
+    <p class="eyebrow">Carrito</p>
+    <h1 class="page-title">Tu pedido</h1>
   </header>
 
   @if (cartItems.length > 0) {
     <section class="items-list">
       @for (item of cartItems; track item.product.id) {
         <article class="cart-item">
-
           <div class="item-info">
-            <h3 class="item-name">{{ item.product.name }}</h3>
-            <p class="item-price">$ {{ item.product.price | number:'1.0-0' }} c/u</p>
+            <h3>{{ item.product.name }}</h3>
+            <p>$ {{ item.product.price | number:'1.0-0' }} c/u</p>
           </div>
 
           <div class="item-actions">
             <div class="qty-control">
-              <button class="btn-qty minus" (click)="decreaseQty(item)">−</button>
+              <button type="button" class="qty-btn" (click)="decreaseQty(item)" aria-label="Restar uno">−</button>
               <span class="qty">{{ item.quantity }}</span>
-              <button class="btn-qty plus" (click)="increaseQty(item)">+</button>
+              <button type="button" class="qty-btn" (click)="increaseQty(item)" aria-label="Sumar uno">+</button>
             </div>
 
             <span class="item-subtotal">$ {{ item.subtotal | number:'1.0-0' }}</span>
-            
-            <button class="btn-remove" (click)="removeItem(item)">
-              <i class="fa-solid fa-trash"></i>
+
+            <button type="button" class="remove-btn" (click)="removeItem(item)" aria-label="Quitar producto">
+              <i class="fa-solid fa-trash-can"></i>
             </button>
           </div>
-
         </article>
       }
     </section>
 
-    <section class="checkout-panel">
+    <section class="card checkout-panel">
       <div class="summary-row">
-        <span>Subtotal</span>
-        <span>$ {{ total | number:'1.0-0' }}</span>
+        <span>Productos</span>
+        <span>{{ cartService.getTotalItems() }}</span>
       </div>
-
       <div class="total-row">
         <span>Total</span>
         <span class="total-amount">$ {{ total | number:'1.0-0' }}</span>
       </div>
 
-      <button class="btn-checkout" (click)="checkout()">
-        Confirmar Pedido
+      <button type="button" class="btn btn-primary btn-block" (click)="checkout()">
+        <i class="fa-brands fa-whatsapp"></i> Confirmar pedido por WhatsApp
       </button>
     </section>
-
   } @else {
-    <div class="empty-state">
-      <div class="icon">
-        <i class="fa-solid fa-cart-shopping"></i>
-      </div>
-      <h3>Tu carrito está vacío</h3>
-      <p>¡Agrega algunas cosas deliciosas del menú!</p>
-    </div>
+    <p class="empty-state">
+      <i class="fa-solid fa-cart-shopping"></i>
+      Tu carrito está vacío. ¡Agregá algo rico del menú!
+    </p>
   }
+
 </main>

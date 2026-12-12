@@ -4,10 +4,11 @@ import { CartService } from '../../services/cart-service';
 import { CartItem } from '../../interfaces/cart-item';
 import { DecimalPipe } from '@angular/common';
 import { RestaurantService } from '../../services/restaurant-service';
+import { BackButton } from '../../components/back-button/back-button';
 
 @Component({
   selector: 'app-cart',
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, BackButton],
   templateUrl: './cart.html',
   styleUrl: './cart.css',
 })

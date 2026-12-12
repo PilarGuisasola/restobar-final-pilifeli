@@ -1,119 +1,45 @@
-.container {
-  max-width: 700px;
-  margin: 40px auto;
-  padding: 30px;
-  background: #ffffff;
-  border-radius: 18px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-  text-align: center;
+/* Nombre y apellido en la misma fila */
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
 }
 
-.header h2 {
-  font-size: 28px;
-  margin-bottom: 20px;
-  color: #5a3d2e;
-  font-weight: 700;
+/* Zona para eliminar la cuenta */
+.danger-zone {
+  margin-top: 2rem;
+  padding: 1.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  border-radius: var(--radius);
+  background: rgba(248, 113, 113, 0.04);
 }
 
-.form-card {
-  padding: 25px;
-  border-radius: 18px;
-  margin-bottom: 25px;
+.danger-zone h2 {
+  font-size: 1rem;
+  color: var(--danger);
+  margin-bottom: 0.3rem;
 }
 
-.form-card h3 {
-  color: #e5762a;
-  margin-bottom: 15px;
-  font-size: 24px;
+.danger-zone p {
+  color: var(--text-2);
+  font-size: 0.88rem;
 }
 
-form div {
-  text-align: left;
-  margin-bottom: 18px;
+.danger-zone .btn {
+  flex-shrink: 0;
 }
 
-label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 6px;
-  color: #4b362c;
-}
+@media (max-width: 520px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
 
-input {
-  width: 100%;
-  padding: 12px;
-  font-size: 15px;
-  border-radius: 10px;
-  border: 1.8px solid #c5b7b1;
-  background: #fff;
-  box-sizing: border-box;
-  transition: 0.2s ease;
-}
-
-input:focus {
-  border-color: #d68136;
-  outline: none;
-  box-shadow: 0 0 4px rgba(214, 129, 54, 0.4);
-}
-
-.subtext {
-  font-size: 13px;
-  margin-top: 4px;
-  color: #7d6b62;
-}
-
-.error {
-  color: #d9534f;
-  font-size: 14px;
-  margin-top: 5px;
-}
-
-button {
-  width: 60%;
-  padding: 12px;
-  margin-top: 10px;
-  font-size: 16px;
-  font-weight: 600;
-  background: #d68136;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-button:hover:not(:disabled) {
-  background: #cf661e;
-}
-
-button:disabled {
-  cursor: not-allowed;
-}
-
-hr {
-  margin: 30px 0;
-  border: none;
-  height: 1px;
-  background-color: #89725c;
-}
-
-.danger h3 {
-  color: #a13226;
-  margin-bottom: 10px;
-}
-
-.danger p {
-  color: #5b4a46;
-  font-size: 15px;
-  margin-bottom: 15px;
-}
-
-.danger-btn {
-  background: #c0392b !important;
-  width: 75%;
-  padding: 13px;
-}
-
-.danger-btn:hover {
-  background: #992d22 !important;
+  .danger-zone {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }

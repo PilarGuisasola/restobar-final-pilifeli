@@ -2,7 +2,6 @@ import { ChangeDetectorRef, Component, inject, OnInit, viewChild } from '@angula
 import {
   FormControl,
   FormGroup,
-  FormsModule,
   NgForm,
   ReactiveFormsModule,
   Validators
@@ -11,10 +10,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { MenuService } from '../../services/menu-service';
 import { CategoryService } from '../../services/categories-service';
 import { Products } from '../../services/products-service';
+import { AuthService } from '../../services/auth-service';
+import { BackButton } from '../../components/back-button/back-button';
 
 @Component({
   selector: 'app-new-product',
-  imports: [FormsModule, ReactiveFormsModule],
+  imports: [ReactiveFormsModule, BackButton],
   templateUrl: './new-product.html',
   styleUrls: ['./new-product.css']
 })
@@ -25,6 +26,10 @@ export class NewProductPage implements OnInit {
   private _productService = inject(Products);
   private _categoryService = inject(CategoryService);
   cdr = inject(ChangeDetectorRef);
+  private authService = inject(AuthService);
+
+  // Link para volver al menú del dueño
+  menuLink = '/menu/' + this.authService.getUserIdFromToken();
   categories: any[] = [];
 
   errorEnBack = false;
@@ -90,6 +95,7 @@ export class NewProductPage implements OnInit {
     }
 
     this.categories = await this._categoryService.getCategories();
+    this.cdr.detectChanges();
 
     if (this.isEditMode && this.currentProductId) {
       try {

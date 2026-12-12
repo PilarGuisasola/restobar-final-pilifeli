@@ -4,10 +4,12 @@ import { MenuService } from '../../services/menu-service';
 import { FormsModule } from '@angular/forms';
 import { CategoryService } from '../../services/categories-service';
 import { Spinner } from '../../components/spinner/spinner';
+import { BackButton } from '../../components/back-button/back-button';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   selector: 'app-categories',
-  imports: [FormsModule],
+  imports: [FormsModule, BackButton],
   templateUrl: './categories.html',
   styleUrl: './categories.css',
 })
@@ -17,6 +19,10 @@ export class Categories implements OnInit {
   menuService = inject(MenuService);
   _categoryService = inject(CategoryService)
   cdr = inject(ChangeDetectorRef);
+  private authService = inject(AuthService);
+
+  // Link para volver al menú del dueño
+  menuLink = '/menu/' + this.authService.getUserIdFromToken();
 
   categories: any[] = [];
   isEditing = false;

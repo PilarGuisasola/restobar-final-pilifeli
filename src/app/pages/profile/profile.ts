@@ -2,10 +2,12 @@ import { Component, inject, OnInit, viewChild } from '@angular/core';
 import { NgForm, FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ProfileService } from '../../services/profile-service';
+import { AuthService } from '../../services/auth-service';
+import { BackButton } from '../../components/back-button/back-button';
 
 @Component({
   selector: 'app-profile',
-  imports: [FormsModule],
+  imports: [FormsModule, BackButton],
   templateUrl: './profile.html',
   styleUrl: './profile.css',
 })
@@ -13,6 +15,10 @@ export class Profile implements OnInit {
 
   router = inject(Router);
   profileService = inject(ProfileService);
+  private authService = inject(AuthService);
+
+  // Link para volver al menú del dueño
+  menuLink = '/menu/' + this.authService.getUserIdFromToken();
   errorEnBack = false;
   isLoading = false;
   isEditMode = true; 

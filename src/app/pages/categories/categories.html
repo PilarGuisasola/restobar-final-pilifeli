@@ -1,61 +1,60 @@
-<main class="container">
+<main class="page page-narrow">
 
-  <header class="header">
-    <h2>Gestión de Categorías</h2>
+  <app-back-button [link]="menuLink" label="Volver a mi menú"></app-back-button>
+
+  <header class="page-header">
+    <p class="eyebrow">Administración</p>
+    <h1 class="page-title">Categorías</h1>
+    <p class="page-subtitle">Agrupá tus productos (por ejemplo: Bebidas, Postres, Entradas).</p>
   </header>
 
-  <section class="form-card">
-    <h3>{{ isEditing ? 'Editar Categoría' : 'Nueva Categoría' }}</h3>
-    
-    <form #catForm="ngForm" (ngSubmit)="saveCategory(catForm)">
-      
-      <div class="form-group">
+  <section class="card">
+    <h2 class="section-title">{{ isEditing ? 'Editar categoría' : 'Nueva categoría' }}</h2>
+
+    <form class="form" #catForm="ngForm" (ngSubmit)="saveCategory(catForm)">
+      <div class="field">
         <label for="name">Nombre de la categoría</label>
-        <input 
-          type="text" 
-          id="name" 
-          name="name" 
-          [(ngModel)]="categoryData.name" 
-          placeholder="Ej: Bebidas, Postres, Entradas..." 
+        <input
+          type="text"
+          id="name"
+          name="name"
+          [(ngModel)]="categoryData.name"
+          placeholder="Ej: Bebidas, Postres, Entradas..."
           required>
       </div>
 
       <div class="form-actions">
-        <button type="submit" [disabled]="catForm.invalid" [class.btn-update]="isEditing">
-          {{ isEditing ? 'Guardar Cambios' : 'Agregar Categoría' }}
+        <button type="submit" class="btn btn-primary" [disabled]="catForm.invalid || isLoading">
+          {{ isEditing ? 'Guardar cambios' : 'Agregar categoría' }}
         </button>
 
-        @if(isEditing){
-          <button type="button" class="btn-cancel" (click)="cancelEdit()">
-            Cancelar Edición
+        @if (isEditing) {
+          <button type="button" class="btn btn-ghost" (click)="cancelEdit()">
+            Cancelar
           </button>
         }
       </div>
-
     </form>
   </section>
 
-  <hr class="divider">
-
-  <h3>Listado Actual</h3>
+  <h2 class="section-title list-title">Tus categorías</h2>
 
   <section class="category-list">
-    @for(cat of categories; track $index) {
+    @for (cat of categories; track $index) {
       <article class="category-item">
         <span class="cat-name">{{ cat.name }}</span>
-        
+
         <div class="item-actions">
-          <button class="btn-icon edit" (click)="selectCategoryToEdit(cat)" title="Editar">
-            <i class="fa-solid fa-pen-to-square"></i>
+          <button type="button" class="icon-btn" (click)="selectCategoryToEdit(cat)" title="Editar" aria-label="Editar">
+            <i class="fa-solid fa-pen"></i>
           </button>
-          
-          <button class="btn-icon delete" (click)="deleteCategory(cat.id)" title="Eliminar">
+          <button type="button" class="icon-btn danger" (click)="deleteCategory(cat.id)" title="Eliminar" aria-label="Eliminar">
             <i class="fa-solid fa-trash-can"></i>
           </button>
         </div>
       </article>
     } @empty {
-      <p class="empty-state">No tienes categorías creadas aún</p>
+      <p class="empty-state">Todavía no creaste categorías.</p>
     }
   </section>
 
