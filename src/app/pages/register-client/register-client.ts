@@ -46,18 +46,21 @@ export class RegisterPage {
   });
 
 
-  async onSubmit() {
+    async onSubmit() {
+    if (this.registerForm.invalid || this.isLoading) return;
+
     this.isLoading = true;
-    const rawValue = this.registerForm.getRawValue();
+    this.errorRegister = false;
+    this.cdr.detectChanges();
+
     try {
-      this.isLoading = false
-      await this.usersService.register(rawValue);
-      this.router.navigate(["/login-owner"])
-      this.cdr.detectChanges();
+      const data = this.registerForm.getRawValue();
+      data.restaurantName = data.restaurantName.trim();
+      await this.usersService.register(data);
+      this.router.navigate(['/login-owner']);
     } catch (error) {
-      console.error(error)
-      this.isLoading = false
-      this.cdr.detectChanges();
+      console.error(error);
+      this.errorRegister = true;
     } finally {
       this.isLoading = false;
       this.cdr.detectChanges();

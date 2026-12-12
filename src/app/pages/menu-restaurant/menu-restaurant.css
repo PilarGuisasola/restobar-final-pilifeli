@@ -126,6 +126,8 @@
   border-radius: 12px;
   border: 2px solid #e57c23;
   color: #e57c23;
+  background: transparent;
+  font-family: inherit;
   cursor: pointer;
   transition: all 0.25s ease;
 }

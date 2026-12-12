@@ -1,12 +1,12 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {  CartService } from '../../services/cart-service';
-import { CommonModule } from '@angular/common';
+import { DecimalPipe } from '@angular/common';;
 import { Products} from '../../services/products-service';
 
 @Component({
   selector: 'app-product-detail',
-  imports: [CommonModule],
+  imports: [DecimalPipe],
   templateUrl: './product-detail.html',
   styleUrl: './product-detail.css',
 })

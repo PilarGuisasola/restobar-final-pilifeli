@@ -1,12 +1,12 @@
-<div class="cart-container">
-  <div class="header">
+<main class="cart-container">
+  <header class="header">
     <h2>Tu Pedido</h2>
-  </div>
+  </header>
 
   @if (cartItems.length > 0) {
-    <div class="items-list">
+    <section class="items-list">
       @for (item of cartItems; track item.product.id) {
-        <div class="cart-item">
+        <article class="cart-item">
 
           <div class="item-info">
             <h3 class="item-name">{{ item.product.name }}</h3>
@@ -14,7 +14,6 @@
           </div>
 
           <div class="item-actions">
-            
             <div class="qty-control">
               <button class="btn-qty minus" (click)="decreaseQty(item)">−</button>
               <span class="qty">{{ item.quantity }}</span>
@@ -28,12 +27,11 @@
             </button>
           </div>
 
-        </div>
+        </article>
       }
-    </div>
+    </section>
 
-    <div class="checkout-panel">
-      
+    <section class="checkout-panel">
       <div class="summary-row">
         <span>Subtotal</span>
         <span>$ {{ total | number:'1.0-0' }}</span>
@@ -47,10 +45,9 @@
       <button class="btn-checkout" (click)="checkout()">
         Confirmar Pedido
       </button>
-    </div>
+    </section>
 
   } @else {
-    
     <div class="empty-state">
       <div class="icon">
         <i class="fa-solid fa-cart-shopping"></i>
@@ -59,5 +56,4 @@
       <p>¡Agrega algunas cosas deliciosas del menú!</p>
     </div>
   }
-
-</div>
+</main>

@@ -1,14 +1,13 @@
 import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuService } from '../../services/menu-service';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CategoryService } from '../../services/categories-service';
 import { Spinner } from '../../components/spinner/spinner';
 
 @Component({
   selector: 'app-categories',
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule],
   templateUrl: './categories.html',
   styleUrl: './categories.css',
 })

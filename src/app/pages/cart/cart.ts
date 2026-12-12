@@ -2,11 +2,11 @@ import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { CartService } from '../../services/cart-service';
 import { CartItem } from '../../interfaces/cart-item';
-import { CommonModule } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'app-cart',
-  imports: [CommonModule],
+  imports: [DecimalPipe],
   templateUrl: './cart.html',
   styleUrl: './cart.css',
 })

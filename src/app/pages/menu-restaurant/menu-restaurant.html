@@ -63,9 +63,9 @@
               }
             </div>
 
-            <span class="link-detail" (click)="viewDetail(item.id)">
-              Ver detalle <i class="fa-solid fa-arrow-right"></i>
-            </span>
+                <button type="button" class="link-detail" (click)="viewDetail(item.id)">
+                  Ver detalle <i class="fa-solid fa-arrow-right"></i>
+                </button>
           </div>
 
           @if (isOwner) {
@@ -92,7 +92,7 @@
   }
 
   @if (isOwner) {
-    <div class="admin-panel">
+    <section class="admin-panel">
       <h3><i class="fa-solid fa-screwdriver-wrench"></i> Panel de Administración</h3>
 
       <div class="admin-grid">
@@ -112,7 +112,7 @@
           <i class="fa-solid fa-right-from-bracket"></i> Salir
         </button>
       </div>
-    </div>
+    </section>
   } @else {
     <div class="fab-container">
       <button class="btn-cart-fab" (click)="goToCart()">
@@ -125,7 +125,4 @@
     </div>
   }
 
-  <ng-template #noMenu>
-    <p>No hay menú disponible.</p>
-  </ng-template>
 </main>

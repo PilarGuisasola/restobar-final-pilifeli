@@ -68,7 +68,7 @@ export class AuthService {
 
   async loginOwner(formValue: any) {
     const loginData: LoginData = {
-      restaurantName: formValue.email,
+      restaurantName: formValue.email.trim(),
       password: formValue.password
     };
     return await this.login(loginData);

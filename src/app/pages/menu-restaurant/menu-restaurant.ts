@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MenuService } from '../../services/menu-service';
 import { RestaurantService } from '../../services/restaurant-service';
@@ -9,8 +9,7 @@ import { Products } from '../../services/products-service';
 
 @Component({
   selector: 'app-menu-restaurant',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule, DecimalPipe],
   templateUrl: './menu-restaurant.html',
   styleUrl: './menu-restaurant.css'
 })

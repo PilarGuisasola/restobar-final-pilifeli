@@ -1,12 +1,17 @@
-<div class="container">
+<main class="container">
 
   @if (!isLoading && product) {
 
-    <div class="product-card">
+    <article class="product-card">
 
-      <div class="product-header">
+      <header class="product-header">
 
         <div class="badges-row">
+          @if (product.featured) {
+            <span class="badge">
+              <i class="fa-solid fa-star"></i> Destacado
+            </span>
+          }
           @if (product.hasHappyHour) {
             <span class="badge happy-badge">
               <i class="fa-solid fa-champagne-glasses"></i> Happy Hour
@@ -37,22 +42,22 @@
           }
         </div>
 
-      </div>
+      </header>
 
       <hr class="divider">
 
-      <div class="product-body">
+      <section class="product-body">
         <h3>Detalles</h3>
         <p class="description">
           {{ product.description || 'Este producto no cuenta con una descripción detallada por el momento.' }}
         </p>
-      </div>
+      </section>
 
       <div class="spacer"></div>
 
-    </div>
+    </article>
 
-    <div class="cart-controls-container">
+    <section class="cart-controls-container">
 
       <div class="quantity-selector">
         <button class="btn-qty" (click)="decreaseQty()" [disabled]="quantity <= 1">
@@ -68,7 +73,6 @@
 
       <button class="btn-add-cart" (click)="addToCart()">
         <span class="btn-label">Agregar al pedido</span>
-        
         <span class="total-price">
           @if (product.discount > 0) {
             $ {{ ((product.price - (product.price * product.discount / 100)) * quantity) | number:'1.0-0' }}
@@ -78,7 +82,7 @@
         </span>
       </button>
 
-    </div>
+    </section>
 
   } @else if (!isLoading && error) {
     <div class="error-container">
@@ -87,4 +91,4 @@
     </div>
   }
 
-</div>
+</main>

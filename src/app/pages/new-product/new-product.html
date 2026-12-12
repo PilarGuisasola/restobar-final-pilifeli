@@ -1,4 +1,4 @@
-<div id="container" class="card">
+<main id="container" class="card">
   @if (isEditMode) {
     <h2>Editar producto</h2>
   } @else {
@@ -25,7 +25,7 @@
 
     <div>
       <label for="price">Precio*</label>
-      <input id="price" formControlName="price">
+      <input id="price" type="number" formControlName="price" step="0.01">
     </div>
 
     <div>
@@ -61,4 +61,4 @@
       {{ isEditMode ? 'Guardar cambios' : 'Crear Producto' }}
     </button>
   </form>
-</div>
+</main>

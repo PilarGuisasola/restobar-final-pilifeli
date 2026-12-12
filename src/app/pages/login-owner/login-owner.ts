@@ -8,7 +8,6 @@ import { Spinner } from '../../components/spinner/spinner';
 
 @Component({
   selector: 'app-login-owner',
-  standalone: true,
   imports: [FormsModule, RouterModule, Spinner],
   templateUrl: './login-owner.html',
   styleUrl: './login-owner.css'

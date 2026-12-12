@@ -1,11 +1,11 @@
-<div class="container">
+<main class="container">
     <h2>Restaurantes disponibles</h2>
     @if(loading){
       <app-spinner></app-spinner>
     }
     @else{
     @for(rest of restaurants; track rest.id){
-      <div class="restaurant-item">
+      <article class="restaurant-item">
         <div class="info">
           <h3>{{ rest.restaurantName }}</h3>
           <p>{{ rest.address }}</p>
@@ -14,16 +14,12 @@
         <button class="btn" (click)="goToRestaurant(rest.id)">
           Ver menú
         </button>
-      </div>
-      
+      </article>
     }
     @if(!isOwner){
       <a routerLink="login-owner" class="owner-link">Ingresar como propietario</a>
     }
     }
-   
-
-  
-  </div>
+</main>
 
   

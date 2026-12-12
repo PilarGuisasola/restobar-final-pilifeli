@@ -1,10 +1,10 @@
-<div class="container">
+<main class="container">
 
-  <div class="header">
+  <header class="header">
     <h2>Gestión de Categorías</h2>
-  </div>
+  </header>
 
-  <div class="form-card">
+  <section class="form-card">
     <h3>{{ isEditing ? 'Editar Categoría' : 'Nueva Categoría' }}</h3>
     
     <form #catForm="ngForm" (ngSubmit)="saveCategory(catForm)">
@@ -33,16 +33,15 @@
       </div>
 
     </form>
-  </div>
+  </section>
 
   <hr class="divider">
 
   <h3>Listado Actual</h3>
 
-  <div class="category-list">
+  <section class="category-list">
     @for(cat of categories; track $index) {
-
-      <div class="category-item">
+      <article class="category-item">
         <span class="cat-name">{{ cat.name }}</span>
         
         <div class="item-actions">
@@ -54,11 +53,10 @@
             <i class="fa-solid fa-trash-can"></i>
           </button>
         </div>
-      </div>
-
+      </article>
     } @empty {
       <p class="empty-state">No tienes categorías creadas aún</p>
     }
-  </div>
+  </section>
 
-</div> 
+</main>

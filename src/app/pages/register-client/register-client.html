@@ -1,9 +1,9 @@
-<div id="container" class="card">
+<main id="container" class="card">
     <h1>Registrarse</h1>
     <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
       <div>
-        <label for="email">Nombre usuario</label>
-        <input formControlName="restaurantName" required="true">
+        <label for="restaurantName">Nombre del restaurante</label>
+        <input id="restaurantName" formControlName="restaurantName" required="true">
       </div>
       <div>
         <label>Nombre</label>
@@ -13,24 +13,22 @@
         }
       </div>
       <div>
-        <label>Apelllido</label>
-        <input formControlName="lastName" type="string" required="true">
+        <label>Apellido</label>
+        <input formControlName="lastName" type="text" required="true">
         @if (registerForm.get('lastName')?.invalid && !registerForm.get('lastName')?.pristine) {
           <p class="error">Este campo es obligatorio.</p>
         }
       </div>
-
       <div>
         <label>Dirección</label>
-        <input formControlName="address" type="string">
+        <input formControlName="address" type="text">
         @if (registerForm.get('address')?.invalid && !registerForm.get('address')?.pristine) {
           <p class="error">Este campo es obligatorio.</p>
         }
       </div>
-
       <div>
-        <label>telefono</label>
-        <input formControlName="phoneNumber" type="string" required="true">
+        <label>Teléfono</label>
+        <input formControlName="phoneNumber" type="tel" required="true">
         @if (registerForm.get('phoneNumber')?.invalid && !registerForm.get('phoneNumber')?.pristine) {
           <p class="error">Este campo es obligatorio.</p>
         }
@@ -48,13 +46,7 @@
       }
       @if (errorRegister) {
         <p class="error">Error indeterminado, intente nuevamente.</p>
-      } 
-      <p>Ya tenés cuenta? <a routerLink="/login-owner">Logeate</a>
-      </p>
+      }
+      <p>Ya tenés cuenta? <a routerLink="/login-owner">Logeate</a></p>
     </form>
-  
-  </div>
-
-  @if(isLoading){
-    <app-spinner></app-spinner>
-  }
+</main>

@@ -2,13 +2,12 @@ import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { RestaurantService } from '../../services/restaurant-service';
 import { Restaurant } from '../../interfaces/restaurants';
 import { Router, RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
 import { Spinner } from '../../components/spinner/spinner';
 
 @Component({
   selector: 'app-restaurant-page',
   standalone: true,
-  imports: [CommonModule, RouterLink, Spinner],
+  imports: [RouterLink, Spinner],
   templateUrl: './restaurant-page.html',
   styleUrl: './restaurant-page.css'
 })
