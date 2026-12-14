@@ -160,6 +160,7 @@ export class NewProductPage implements OnInit {
       return;
     } finally {
       this.isLoading = false;
+      this.cdr.detectChanges();
     }
 
     await this.router.navigate(['/menu', this.restaurantId]);

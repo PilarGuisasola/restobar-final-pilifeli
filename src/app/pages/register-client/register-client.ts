@@ -26,7 +26,7 @@ export class RegisterPage {
     }),
     password: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required]
+      validators: [Validators.required, Validators.minLength(4)]
     }),
     firstName: new FormControl('', {
       nonNullable: true,
