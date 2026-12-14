@@ -58,22 +58,27 @@ export class MenuRestaurantPage implements OnInit {
       console.error(error);
     }
 
-    this.categoryList = await this.categoryService.getAllCategories(this.restaurantId);
-    let rawProducts = [];
-        if (this.isOwner) {
-      rawProducts = await this._productService.getMyProducts();
-    }else{
-      rawProducts = await this._productService.getProductsById(Number(this.restaurantId));
-    }
-
-    this.products = rawProducts.map((prod: any) => {
-      return {
-        ...prod,
-        isFavorite: this.menuService.isFavorite(prod.id)
+    try {
+      this.categoryList = await this.categoryService.getAllCategories(this.restaurantId);
+      let rawProducts = [];
+      if (this.isOwner) {
+        rawProducts = await this._productService.getMyProducts();
+      } else {
+        rawProducts = await this._productService.getProductsById(Number(this.restaurantId));
       }
-    })
-    this.loading = false;
-    this.cdr.detectChanges();
+
+      this.products = rawProducts.map((prod: any) => {
+        return {
+          ...prod,
+          isFavorite: this.menuService.isFavorite(prod.id)
+        }
+      })
+    } catch (error) {
+      console.error(error);
+    } finally {
+      this.loading = false;
+      this.cdr.detectChanges();
+    }
   }
 
   get filteredItems() {
@@ -151,9 +156,8 @@ export class MenuRestaurantPage implements OnInit {
   }
 
   logout() {
-    localStorage.removeItem('token');
     localStorage.removeItem('role');
-    this.router.navigate(['/login-owner']);
+    this.authService.logout();
   }
 }
 

@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, viewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit, viewChild } from '@angular/core';
 import { NgForm, FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ProfileService } from '../../services/profile-service';
@@ -16,12 +16,14 @@ export class Profile implements OnInit {
   router = inject(Router);
   profileService = inject(ProfileService);
   private authService = inject(AuthService);
+  cdr = inject(ChangeDetectorRef);
 
   // Link para volver al menú del dueño
   menuLink = '/menu/' + this.authService.getUserIdFromToken();
   errorEnBack = false;
   isLoading = false;
   isEditMode = true; 
+  currentPassword = '';
   form = viewChild<NgForm>('profileForm');
 
   profileData = {
@@ -40,6 +42,7 @@ export class Profile implements OnInit {
   async loadProfile() {
     try {
       const data = await this.profileService.getMyProfile();
+      this.currentPassword = data.password ?? '';
 
       this.form()?.setValue({
         restaurantName: data.restaurantName,
@@ -53,6 +56,7 @@ export class Profile implements OnInit {
     } catch (error) {
       console.error(error);
       this.errorEnBack = true;
+      this.cdr.detectChanges();
     }
   }
 
@@ -65,6 +69,10 @@ export class Profile implements OnInit {
     try {
       const dataToSend = { ...form.value };
 
+      if (!dataToSend.password) {
+        dataToSend.password = this.currentPassword;
+      }
+
       const res = await this.profileService.updateUser(dataToSend);
 
       if (!res) {
@@ -73,6 +81,7 @@ export class Profile implements OnInit {
         return;
       }
 
+      this.currentPassword = dataToSend.password;
       alert('Perfil actualizado correctamente');
 
     } catch (error) {
@@ -80,6 +89,7 @@ export class Profile implements OnInit {
 
     } finally {
       this.isLoading = false;
+      this.cdr.detectChanges();
     }
   }
 
@@ -103,6 +113,7 @@ export class Profile implements OnInit {
 
     } finally {
       this.isLoading = false;
+      this.cdr.detectChanges();
     }
   }
 }

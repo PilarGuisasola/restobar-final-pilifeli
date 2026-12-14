@@ -41,8 +41,9 @@ export class Categories implements OnInit {
 
     } catch (error) {
       console.error('Hubo un error cargando las categorías:', error);
-    } finally {this.cdr.detectChanges();
+    } finally {
       this.isLoading = false;
+      this.cdr.detectChanges();
     }
   }
 
