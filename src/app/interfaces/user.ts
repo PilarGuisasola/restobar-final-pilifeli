@@ -1,3 +1,4 @@
+//declaration merging : dos interfaces con el mismo nombre se combinan en una sola
 export interface User {
     id: number;
     firstName: string;

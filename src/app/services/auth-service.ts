@@ -31,9 +31,9 @@ export class AuthService {
       const res = await fetch(
         'https://w370351.ferozo.com/api/Authentication/login',
         {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
+          method: 'POST', //sirve para enviar datos al servidor, ejemplo : login, register, etc.
+          headers: { 
+            'Content-Type': 'application/json' //le avisa a la api que le va a mandar un objeto en formato JSON
           },
           body: JSON.stringify(loginData)
         }
@@ -43,12 +43,12 @@ export class AuthService {
         throw new Error(`Error HTTP: ${res.status}`);
       }
 
-      // El backend devuelve texto plano con JSON
-      const responseText = await res.text();
+
+      const responseText = await res.text(); //la API devuelve un token que es texto lago que el login me da cuadno sale bien, por eso se usa res.text() y no res.json()
       const responseObj = JSON.parse(responseText);
 
       this.token = responseObj.token;
-      localStorage.setItem('token', this.token ?? '');
+      localStorage.setItem('token', this.token ?? ''); //que es local storage? es un objeto que permite almacenar datos en el navegador del usuario, en este caso se guarda el token para que el usuario no tenga que loguearse cada vez que entra a la app. El token es un string que sirve para identificar al usuario y darle acceso a ciertas rutas de la app. 
 
       if (!this.revisionTokenInterval) {
         this.revisionTokenInterval = this.revisionToken();
@@ -65,7 +65,7 @@ export class AuthService {
       throw error;
     }
   }
-
+//traduce los datos del formulario a los que pide la API y llama al método login() para autenticar al dueño del restaurante, lo obliga a que tenga restaurantName y password, que son los datos que pide la API para loguearse. El resto de los datos del formulario no se usan para loguearse, solo para registrarse.
   async loginOwner(formValue: any) {
     const loginData: LoginData = {
       restaurantName: formValue.email.trim(),
@@ -108,14 +108,14 @@ export class AuthService {
       }
     }, 600);
   }
-
+// Este método extrae el id del usuario del token JWT almacenado en localStorage. El token JWT tiene tres partes separadas por puntos: header, payload y signature. La parte que nos interesa es el payload, que contiene la información del usuario, incluyendo su id (sub). Este método decodifica el payload y devuelve el id del usuario.
   getUserIdFromToken(): number | null {
-    const token = localStorage.getItem('token');
+    const token = localStorage.getItem('token'); //lee el token guardado en localStorage. Si no hay token, devuelve null.
     if (!token) return null;
 
     try {
-      const payloadPart = token.split('.')[1];
-      const payload = JSON.parse(atob(payloadPart));
+      const payloadPart = token.split('.')[1]; //agarra la parte del token que contiene la información del usuario (payload)
+      const payload = JSON.parse(atob(payloadPart)); //decodifica el payload que está en base64 y lo convierte a un objeto JSON
       return payload.sub;
     } catch {
       return null;
