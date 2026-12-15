@@ -27,15 +27,14 @@ export class Cart {
       this.cartItems = items;
       this.total = this.cartService.getTotalPrice();
     });
-    this.loadRestaurantPhone();
+    this.loadRestaurantPhone(); 
   }
 
-  // Busca el teléfono del restaurante dueño de los productos del carrito
+ 
   async loadRestaurantPhone() {
     if (this.cartItems.length === 0) return;
     try {
       const restaurant = await this.restaurantService.getRestaurantById(this.cartItems[0].product.userId);
-      // Dejamos solo los números (wa.me no acepta espacios ni guiones)
       this.restaurantPhone = String(restaurant.phoneNumber ?? '').replace(/\D/g, '');
     } catch (error) {
       console.error(error);
@@ -80,7 +79,7 @@ export class Cart {
       alert('Este restaurante no tiene un teléfono cargado.');
       return false;
     }
-    // wa.me necesita el código de país (Argentina: 549)
+    
     if (!phone.startsWith('54')) {
       phone = '549' + phone;
     }

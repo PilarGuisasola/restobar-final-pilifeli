@@ -44,9 +44,9 @@ export class RestaurantMenuPage implements OnInit {
     }
   }
 
-  // Deja solo los restaurantes que tienen al menos 1 producto y quita los nombres repetidos
+  
   private async filterRestaurants(list: Restaurant[]): Promise<Restaurant[]> {
-    // Pedimos los productos de todos los restaurantes al mismo tiempo
+   
     const productCounts = await Promise.all(
       list.map(rest =>
         this.productService.getProductsById(Number(rest.id))
@@ -60,16 +60,16 @@ export class RestaurantMenuPage implements OnInit {
     return list.filter((rest, index) => {
       const name = (rest.restaurantName ?? '').trim().toLowerCase();
 
-      if (!name) return false;                      // sin nombre
-      if (productCounts[index] === 0) return false; // sin productos
-      if (seenNames.has(name)) return false;        // nombre repetido
+      if (!name) return false;                      
+      if (productCounts[index] === 0) return false; 
+      if (seenNames.has(name)) return false;        
 
       seenNames.add(name);
       return true;
     });
   }
 
-  // Lista que se muestra: limpia o completa, filtrada por el buscador
+  
   get visibleRestaurants(): Restaurant[] {
     const base = this.showAll ? this.allRestaurants : this.cleanRestaurants;
     const text = this.search.trim().toLowerCase();
@@ -86,7 +86,7 @@ export class RestaurantMenuPage implements OnInit {
     this.showAll = !this.showAll;
   }
 
-  // Primera letra del nombre, para el círculo de la tarjeta
+  
   initial(name: string): string {
     return (name ?? '').trim().charAt(0).toUpperCase() || '?';
   }

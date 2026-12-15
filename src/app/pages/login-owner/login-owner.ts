@@ -25,10 +25,9 @@ export class LoginOwnerComponent{
   async loginOwner(form: any) {
     this.errorLogin = false; 
     
-    if (form.invalid) return; //corta la ejecución si el formulario es inválido
+    if (form.invalid) return; 
 
-    this.isLoading = true; // Muestra el spinner mientras se procesa el login
-    
+    this.isLoading = true; 
     try {
       await this.authService.loginOwner(form.value); // Llama al método loginOwner del AuthService para autenticar al dueño del restaurante, la pagina no habla con la API directamente, sino que lo hace a través del servicio AuthService.
       
@@ -42,7 +41,7 @@ export class LoginOwnerComponent{
       this.errorLogin = true;
       this.isLoading = false;
       this.cdr.detectChanges();
-    } finally { //finally se ejecuta siempre, apaga el spinner y actualiza la vista
+    } finally { 
       this.isLoading = false;
       this.cdr.detectChanges();
     }

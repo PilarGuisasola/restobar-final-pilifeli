@@ -30,9 +30,9 @@ export class MenuRestaurantPage implements OnInit {
 
   restaurantId = this.route.snapshot.params['id'];
 
-  restaurantName = '';   // nombre que se muestra como título
-  cartCount = 0;         // cantidad de productos en el carrito
-  loading = true;        // mientras carga, mostramos el spinner
+  restaurantName = '';   
+  cartCount = 0;         
+  loading = true;        
 
   selectedCategory: string = "";
   categoryList: any[] = [];
@@ -43,7 +43,6 @@ export class MenuRestaurantPage implements OnInit {
 
 
     constructor() {
-    // Solo es dueño si está logueado Y el menú que mira es el suyo
     const myId = this.authService.getUserIdFromToken();
     this.isOwner = myId !== null && String(myId) === String(this.restaurantId);
   }
@@ -91,7 +90,7 @@ export class MenuRestaurantPage implements OnInit {
     );
   }
 
-  // Filtro por categoría con los botones "chip"
+
   selectCategory(id: any) {
     this.selectedCategory = id === '' ? '' : String(id);
   }

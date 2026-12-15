@@ -16,11 +16,11 @@ import { Products} from '../../services/products-service';
 export class ProductDetail {
 private route = inject(ActivatedRoute);
 private router = inject(Router);
-  private _productService = inject(Products);
-  private cdr = inject(ChangeDetectorRef)
-  private cartService = inject(CartService);
-quantity: number = 1;
-  
+private _productService = inject(Products);
+private cdr = inject(ChangeDetectorRef)
+private cartService = inject(CartService);
+
+  quantity: number = 1;
   product: any = null;
   isLoading: boolean = true;
   error: boolean = false;

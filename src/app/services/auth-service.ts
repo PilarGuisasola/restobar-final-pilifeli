@@ -31,9 +31,9 @@ export class AuthService {
       const res = await fetch(
         'https://w370351.ferozo.com/api/Authentication/login',
         {
-          method: 'POST', //sirve para enviar datos al servidor, ejemplo : login, register, etc.
+          method: 'POST', 
           headers: { 
-            'Content-Type': 'application/json' //le avisa a la api que le va a mandar un objeto en formato JSON
+            'Content-Type': 'application/json'
           },
           body: JSON.stringify(loginData)
         }
@@ -44,7 +44,7 @@ export class AuthService {
       }
 
 
-      const responseText = await res.text(); //la API devuelve un token que es texto lago que el login me da cuadno sale bien, por eso se usa res.text() y no res.json()
+      const responseText = await res.text(); 
       const responseObj = JSON.parse(responseText);
 
       this.token = responseObj.token;
@@ -108,14 +108,14 @@ export class AuthService {
       }
     }, 600);
   }
-// Este método extrae el id del usuario del token JWT almacenado en localStorage. El token JWT tiene tres partes separadas por puntos: header, payload y signature. La parte que nos interesa es el payload, que contiene la información del usuario, incluyendo su id (sub). Este método decodifica el payload y devuelve el id del usuario.
+
   getUserIdFromToken(): number | null {
-    const token = localStorage.getItem('token'); //lee el token guardado en localStorage. Si no hay token, devuelve null.
+    const token = localStorage.getItem('token'); 
     if (!token) return null;
 
     try {
-      const payloadPart = token.split('.')[1]; //agarra la parte del token que contiene la información del usuario (payload)
-      const payload = JSON.parse(atob(payloadPart)); //decodifica el payload que está en base64 y lo convierte a un objeto JSON
+      const payloadPart = token.split('.')[1]; 
+      const payload = JSON.parse(atob(payloadPart)); 
       return payload.sub;
     } catch {
       return null;
