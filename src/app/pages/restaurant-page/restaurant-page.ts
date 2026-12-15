@@ -21,13 +21,13 @@ export class RestaurantMenuPage implements OnInit {
   private router = inject(Router);
 
   loading = false;
-  myId: number | null = null;     // id del dueño logueado (null si es invitado)
+  myId: number | null = null;     
 
-  allRestaurants: Restaurant[] = [];    // todos los que devuelve la API
-  cleanRestaurants: Restaurant[] = [];  // solo los que tienen menú y sin nombres repetidos
+  allRestaurants: Restaurant[] = [];    
+  cleanRestaurants: Restaurant[] = [];  // filtros
 
-  showAll = false;   // false = lista limpia, true = todos
-  search = '';       // texto del buscador
+  showAll = false;   
+  search = '';       
 
   async ngOnInit() {
     this.loading = true;
